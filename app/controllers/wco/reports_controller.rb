@@ -45,7 +45,7 @@ class Wco::ReportsController < Wco::ApplicationController
 
   def index
     authorize! :index, Wco::Report
-    @reports = Wco::Report.all
+    @reports = Wco::Report.all.order_by(created_at: :desc)
     @reports = @reports.page( params[:reports_page] ).per( current_profile.per_page )
   end
 
