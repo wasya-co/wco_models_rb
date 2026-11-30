@@ -1,0 +1,23 @@
+
+.publishers-show.fixed-container
+  .header
+    %h5.title
+      = @publisher
+      = link_to '[~]', edit_publisher_path(@publisher)
+
+
+  %h5 context_eval
+  .descr
+    %code
+      %pre= @publisher.context_eval
+
+  %h5 self.tmpl
+  .descr
+    %code
+      %pre= @publisher.tmpl
+
+  %h5 self.body
+  = @publisher.body
+
+
+

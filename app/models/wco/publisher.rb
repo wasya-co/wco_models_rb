@@ -12,7 +12,7 @@ class Wco::Publisher
   include Wco::PublisherD10
   store_in collection: 'wco_publishers'
 
-  attr_accessor :output_str
+  attr_accessor :output_str, :tmpl, :body
 
   field :slug
   validates :slug, presence: true, uniqueness: true
@@ -32,16 +32,17 @@ class Wco::Publisher
   has_and_belongs_to_many :tags
 
   attr_accessor :props
+  field :default_props, default: '{}'
 
-  def do_run
-    @publisher = publisher = self
+  def prep_do_run
+    @publisher = self
+    @site      = @publisher.site
+    @headers   = {}
+    @ctx       = OpenStruct.new
+    @props     = @publisher.props
 
-    @site    = publisher.site
-    @headers = {}
-    @ctx     = OpenStruct.new
-
-    puts! publisher.context_eval, 'context_eval'
-    eval( publisher.context_eval )
+    puts! @publisher.context_eval, 'context_eval'
+    eval( @publisher.context_eval )
     puts! @ctx, '@ctx'
 
     if @abort
@@ -49,7 +50,7 @@ class Wco::Publisher
       return false
     end
 
-    tmpl = ERB.new publisher.post_body_tmpl
+    tmpl = ERB.new @publisher.post_body_tmpl
     tmpl = tmpl.result(binding)
     loop do
       ## remove ,,
@@ -58,12 +59,18 @@ class Wco::Publisher
       break if cleaned == tmpl
       tmpl = cleaned
     end
+    self.tmpl = tmpl
 
-    body = JSON.parse tmpl
-    puts! body, 'body'
+    @body = JSON.parse tmpl
+    self.body = @body
+    puts! @body, '@body'
+  end
+
+  def do_run
+    prep_do_run()
 
     out = Wco::HTTParty.post( "#{@site.origin}#{post_path}", {
-      body: body.to_json,
+      body: @body.to_json,
       headers: @headers,
       basic_auth: { username: @site.username, password: @site.password },
       debug_output: $stdout,
@@ -87,7 +94,7 @@ class Wco::Publisher
       eval( after_eval )
     end
 
-    publisher.output_str = out
+    @publisher.output_str = out
     return true
   end
 

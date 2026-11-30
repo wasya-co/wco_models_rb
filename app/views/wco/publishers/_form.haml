@@ -38,5 +38,9 @@
       %label Tags (#{publisher.tags.length}):
       = f.select :tag_ids, options_for_select(@tags_list, selected: publisher.tag_ids), {}, { multiple: true, class: 'select2' }
 
+    .field
+      %label default props
+      = f.text_area :default_props, class: 'monospace'
+
     .actions
       = f.submit

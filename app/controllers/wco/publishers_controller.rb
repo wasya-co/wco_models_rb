@@ -47,6 +47,14 @@ class Wco::PublishersController < Wco::ApplicationController
     @galleries_list  = Wco::Gallery.list
   end
 
+  def show
+    @publisher = Wco::Publisher.find params[:id]
+    authorize! :show, @publisher
+
+    @publisher.props = JSON.parse @publisher.default_props
+    @publisher.prep_do_run
+  end
+
   def update
     @publisher = Wco::Publisher.find params[:id]
     authorize! :update, @publisher

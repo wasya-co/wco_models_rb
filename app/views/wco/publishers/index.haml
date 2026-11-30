@@ -12,7 +12,7 @@
     %tr
       %th &nbsp;
       %th
-        slug
+        Publisher
       %th
         site
       %th
@@ -24,8 +24,9 @@
             = button_to 'x',   wco.publisher_path(item), method: :delete, data: { confirm: 'Are you sure?' }
             = link_to '[~]',     wco.edit_publisher_path(item)
         %td
-          -# = link_to item.slug, publisher_path(item)
-          = item.slug
+          = link_to item.slug, publisher_path(item)
+          %br
+          .gray.mini= item.id.to_s
         %td
           = link_to '[~]', edit_site_path(item.site)
           -# = link_to item.site.origin, site_path(item.site)
@@ -34,5 +35,5 @@
           .Card
             = form_for item, url: wco.run_publisher_path( item ), method: :post do |f|
               %label props
-              = f.text_field :props, value: '{}', class: 'w-400px'
+              = f.text_field :props, value: item.default_props, class: 'w-400px'
               = f.submit 'run', data: { confirm: 'Are you sure?' }

@@ -8,7 +8,7 @@
     .Chip{ data: { tag: { id: tag.id.to_s } } }
       - unless config[:skip_checkbox]
         = check_box_tag 'tag_ids[]', tag.id
-      = link_to tag.slug, wco.tag_path( tag )
+      = link_to tag.to_s, wco.tag_path( tag )
       - if defined? resource
         .mini.d-inline-block= button_to 'x', wco.remove_tag_from_path(id: tag.id, resource: resource.class, resource_id: resource.id, ), method: 'delete', data: { confirm: 'Are you sure?' }
 

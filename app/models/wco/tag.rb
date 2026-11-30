@@ -75,7 +75,7 @@ class Wco::Tag
 
   def to_s
     if site
-      "#{slug}@#{site}"
+      "#{site} :: #{slug}"
     else
       slug
     end
