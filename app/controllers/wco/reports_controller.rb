@@ -46,6 +46,13 @@ class Wco::ReportsController < Wco::ApplicationController
   def index
     authorize! :index, Wco::Report
     @reports = Wco::Report.all.order_by(created_at: :desc)
+
+    if params[:q]
+      q = URI.decode(params[:q])
+      @reports = @reports.where({ :name => /#{q}/i })
+    end
+
+
     @reports = @reports.page( params[:reports_page] ).per( current_profile.per_page )
   end
 
