@@ -33,7 +33,7 @@ AOL
     # image = Wco::Photo.all.last
 
     site = publisher.site
-    image_url = image.photo.url(:thumb)
+    image_url = image.photo.url(:small)
 
     uri = URI(image_url)
     image_data = Net::HTTP.get(uri)
