@@ -49,7 +49,7 @@ class Wco::ReportsController < Wco::ApplicationController
 
     if params[:q]
       q = URI.decode(params[:q])
-      @reports = @reports.where({ :name => /#{q}/i })
+      @reports = @reports.where({ :title => /#{q}/i })
     end
 
 
