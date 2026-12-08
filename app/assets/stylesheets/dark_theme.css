@@ -1,16 +1,18 @@
 
-body {
+body.theme-dark {
   background: #222;
   color: #ccc;
-}
-a {
-  // color: #d30048;
-  color: #00c5b7;
-}
 
-input,
-select,
-textarea {
-  background: #333;
-  color: #ccc;
+  a {
+    // color: #d30048;
+    color: #00c5b7;
+  }
+
+  input,
+  select,
+  textarea {
+    background: #333;
+    color: #ccc;
+  }
+
 }

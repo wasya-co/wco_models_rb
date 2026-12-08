@@ -31,6 +31,9 @@
                 = pp_time Time.now
               %li wco_models: v#{File.read(Gem.loaded_specs["wco_models"].full_gem_path + '/VERSION')}
               %li= link_to 'settings', wco.settings_path
+              %li
+                = cookies[:theme]
+                = link_to "[toggle]", wco.toggle_theme_path
 
           .col-sm-4
             = render '/wco/profiles/form_extra', profile: @current_profile

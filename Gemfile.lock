@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    wco_models (3.5.0.18)
+    wco_models (3.5.0.20)
       aws-sdk-s3
       business_time
       cancancan (~> 3.5.0)

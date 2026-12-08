@@ -145,6 +145,8 @@ Wco::Engine.routes.draw do
   get 'tags/:id/show2', to: 'tags#show', as: :tag_show2, defaults: { template: 'show2' }
   resources :tags
 
+  get "toggle_theme", to: "application#toggle_theme"
+
   ## In order to have unsubscribes_url , unsubscribes must be in wco .
   get  'unsubscribes/analytics',            to: 'unsubscribes#analytics'
   get  'api/unsubscribes/by-token/:token',  to: 'unsubscribes#new', as: :unsubscribe_by_token

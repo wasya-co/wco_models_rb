@@ -101,6 +101,11 @@ class Wco::ApplicationController < ActionController::Base
     render layout: false
   end
 
+  def toggle_theme
+    authorize! :home, Wco
+    cookies[:theme] = cookies[:theme] == "theme-dark" ? "theme-light" : "theme-dark"
+    redirect_back fallback_location: root_path
+  end
 
   ##
   ## private
