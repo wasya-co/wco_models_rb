@@ -26,12 +26,19 @@ class Wco::Api::ReportsController < Wco::ApiController
     @report.author = Wco::Profile.find_by email: current_user.email
     authorize! :create, @report
 
+    if params[:skip_by]
+      existing = Wco::Report.find_by( params[:skip_by] => params[params[:skip_by]] ) rescue nil
+      if existing
+        puts!(existing, "already exists")
+        render json: { message: 'already exists' }
+        return
+      end
+    end
+
     if params[:tags_slugs]
       tags = Wco::Tag.where( :slug.in => params[:tags_slugs] )
       @report.tag_ids += tags.map(&:id)
     end
-
-    # byebug
 
     if @report.save
       render json: { status: :ok, message: @report.attributes }
