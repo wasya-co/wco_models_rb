@@ -9,12 +9,6 @@ Wco::Engine.routes.draw do
     get 'leads/by-email/:email', to: 'leads#by_email', constraints: { email: /[^\/]+/ }
     get 'leads/index_hash', to: 'leads#index_hash'
 
-
-    get 'obf',              to: 'obfuscated_redirects#show' ## testing only.
-    get 'obf/:id',          to: 'obfuscared_redirects#show'
-
-    post  'reports',                to: 'reports#create'
-    patch 'reports/:id/add-config', to: 'reports#add_config'
     get   'newspartials/:id/config',          to: 'newspartials#show_config',     as: :newspartial_config
     match 'newspartials/:id/generate-speech', to: 'newspartials#generate_speech', as: :newspartial_generate_speech, via: [ :get, :post ]
     match 'newspartials/:id/generate-video',  to: 'newspartials#generate_video',  as: :newspartial_generate_video,  via: [ :get, :post ]
@@ -33,17 +27,21 @@ Wco::Engine.routes.draw do
     match 'newsvideos/:id/generate-video',        to: 'newsvideos#generate', as: :newsvideo_generate, via: [ :get, :post ]
     get   'newsvideos/:id',                       to: 'newsvideos#show',     as: :newsvideo, defaults: { format: :json }
 
+    post  'reports',                to: 'reports#create'
+    patch 'reports/:id/add-config', to: 'reports#add_config'
+    resources :reports
+
     get 'tags', to: 'tags#index'
 
     post 'videos', to: 'videos#create'
   end
 
-  get 'application/grapesjs',      to: 'application#grapesjs'
-  get 'application/tinymce',       to: 'application#tinymce'
-  get  'application/settings', to: 'application#settings', as: :settings
-  post 'application/settings', to: 'application#set_settings'
-  get 'linkedin_sync',   to: 'application#linkedin_sync', as: :linkedin_sync
-  match 'linkedin_cb',   to: 'application#linkedin_cb',   as: :linkedin_cb, via: [ :post, :get ]
+  get   'application/grapesjs',   to: 'application#grapesjs'
+  get   'application/tinymce',    to: 'application#tinymce'
+  get   'application/settings',   to: 'application#settings',      as: :settings
+  post  'application/settings',   to: 'application#set_settings'
+  get   'linkedin_sync',          to: 'application#linkedin_sync', as: :linkedin_sync
+  match 'linkedin_cb',            to: 'application#linkedin_cb',   as: :linkedin_cb, via: [ :post, :get ]
 
   resources :assets
   # get 'assets/:id', to: 'assets#show', as: :asset

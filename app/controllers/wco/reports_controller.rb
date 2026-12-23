@@ -56,6 +56,16 @@ class Wco::ReportsController < Wco::ApplicationController
     @reports = @reports.page( params[:reports_page] ).per( current_profile.per_page )
   end
 
+  def md_to_html
+    @report = Wco::Report.unscoped.find params[:id]
+    authorize! :update, @report
+
+    @report.update( body: CommonMarker.render_html(@report.body) )
+
+    flash_notice 'Probably ok'
+    redirect_to request.referrer || '/'
+  end
+
   def new
     authorize! :new, Wco::Report
     @new_report = Wco::Report.new
@@ -72,15 +82,6 @@ class Wco::ReportsController < Wco::ApplicationController
     redirect_to request.referrer || '/'
   end
 
-  def md_to_html
-    @report = Wco::Report.unscoped.find params[:id]
-    authorize! :update, @report
-
-    @report.update( body: CommonMarker.render_html(@report.body) )
-
-    flash_notice 'Probably ok'
-    redirect_to request.referrer || '/'
-  end
 
   def show
     @report = Wco::Report.unscoped.find params[:id]

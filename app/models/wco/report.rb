@@ -42,11 +42,16 @@ class Wco::Report
   field :source_url, type: :string
   field :summary, type: :string
 
+  field :config_json, type: :string, default: '{}'
+  def config
+    @config ||= JSON.parse self[:config_json]
+  end
+
   belongs_to :author, class_name: 'Wco::Profile', optional: true
 
   has_one :image_thumb, class_name: 'Wco::Photo', inverse_of: :report, dependent: :destroy
   accepts_nested_attributes_for :image_thumb
 
-  has_and_belongs_to_many :tags
+  has_and_belongs_to_many :tags,    class_name: '::Wco::Tag', inverse_of: :reports
 
 end
