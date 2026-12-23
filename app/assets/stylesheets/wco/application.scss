@@ -10,8 +10,11 @@
  *= require_self
 **/
 
-$enable-important-utilities: false;
+// $enable-important-utilities: false;
 
+.table {
+  color: var(--text-color);
+}
 
 /* A */
 

@@ -4,7 +4,8 @@ class Wco::Setting
   include Mongoid::Timestamps
   store_in collection: 'wco_settings'
 
-  KEYS = [ 'HEAD_TTS_ORIGIN', 'ISHLIB3JS_ROOT',
+  KEYS = [ 'HEAD_TTS_ORIGIN',
+    # 'ISHLIB3JS_ROOT', ## not used in production? 2026-12-08
     'OPENAI_API_KEY', 'PEXELS_API_KEY', 'PUPPETEER_ROOT',
     'WASYACO_ORIGIN', 'WASYACO_SIMPLE_API_KEY', 'WASYACO_SIMPLE_API_SECRET',
   ];

@@ -23,7 +23,8 @@ textarea {
 /* A */
 
 .absolute {
-  border: 1px solid pink;
+  border: 1px solid red;
+  border-radius: 0.5rem;
   position: absolute;
   background: pink;
 }
@@ -49,7 +50,7 @@ textarea {
 }
 
 .bordered {
-  border: 1px solid gray;
+  border: 1px solid var(--text-color);
   border-radius: 5px;
 
   padding: 0.5em;
@@ -60,22 +61,21 @@ table.bordered {
   width: auto; // 100%;
   word-wrap: break-word;
 
-  border: 1px solid gray;
+  border: 1px solid var(--text-color);
   // border-bottom: 0;
   // border-right: 0;
 
 
   th {
-    background: #ddd;
-    border: 1px solid gray;
+    background: var(--bg-color);
+    border: 1px solid var(--text-color);
     font-weight: bold;
     padding: 0.5em;
   }
 
   td {
-    border: 1px solid gray;
-    border-top: 0;
-    border-left: 0;
+    border: solid var(--text-color);
+    border-width: 0 1px 1px 0;
 
     padding: 0.5em;
     vertical-align: top;
@@ -258,6 +258,11 @@ input[type=file] {
   margin: 15px; // bootstrap has 15px gutters
 }
 
+pre {
+  color: var(--text-color);
+  background: rgba(255,255,255,0.12);
+  padding: 0.5rem;
+}
 table pre {
   max-width: 50vw;
   max-height: 50vh;

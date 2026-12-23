@@ -1,5 +1,7 @@
 
 body.theme-dark {
+  --text-color: #eee;
+
   background: #222;
   color: #ccc;
 
