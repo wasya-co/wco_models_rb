@@ -3,4 +3,6 @@
   %h5.text-center Newsvideos
   %ul
     - @newsvideos.each do |nv|
-      %li= link_to nv.title, newsvideo_path(nv)
+      %li
+        .d-inline-block= button_to 'x', newsvideo_path(nv), method: :delete, data: { confirm: 'Are you sure?' }
+        = link_to nv.title, newsvideo_path(nv)

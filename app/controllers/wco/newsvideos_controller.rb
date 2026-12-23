@@ -96,6 +96,14 @@ class Wco::NewsvideosController < Wco::ApplicationController
   end
 
   def destroy
+    @newsvideo = Wco::Newsvideo.unscoped.find params[:id]
+    authorize! :destroy, @newsvideo
+    if @newsvideo.destroy
+      flash_notice 'deleted newsvideo'
+    else
+      flash_alert "Cannot delete newsvideo: #{@newsvideo.errors.full_messages.join(', ')}"
+    end
+    redirect_to action: 'index'
   end
 
   def edit
