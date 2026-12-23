@@ -69,6 +69,7 @@ class Wco::Video
     :validate_media_type => false,
     s3_region: ::S3_CREDENTIALS[:region]
   validates_attachment_content_type :thumb, :content_type => ["image/jpg", "image/jpeg", "image/png", "image/gif", 'application/octet-stream' ]
+  def photo; thumb; end
 
   def export_fields
     %w| name descr |

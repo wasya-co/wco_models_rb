@@ -29,6 +29,7 @@ class Wco::Newspartial
   end
 
   field :slug, type: :string
+  index({ :slug => 1 }) # , { :unique => true })
 
   has_mongoid_attached_file :audio,
     :storage => :s3,
@@ -39,24 +40,6 @@ class Wco::Newspartial
     :validate_media_type => false,
     s3_region: ::S3_CREDENTIALS[:region]
   validates_attachment_content_type :audio, content_type: [ /\Aaudio\/.*\z/, ]
-
-  # has_mongoid_attached_file :video,
-  #   :storage => :s3,
-  #   :s3_credentials => ::S3_CREDENTIALS,
-  #   :path => "newspartials/:id/video/:filename",
-  #   :s3_protocol => 'https',
-  #   :validate_media_type => false,
-  #   s3_region: ::S3_CREDENTIALS[:region]
-  # validates_attachment_content_type :video, content_type: [ /\Avideo\/.*\Z/, ]
-
-  # has_mongoid_attached_file :thumb,
-  #   :storage => :s3,
-  #   :s3_credentials => ::S3_CREDENTIALS,
-  #   :path => "newspartials/:id/thumb/:filename",
-  #   :s3_protocol => 'https',
-  #   :validate_media_type => false,
-  #   s3_region: ::S3_CREDENTIALS[:region]
-  # validates_attachment_content_type :thumb, :content_type => ["image/jpg", "image/jpeg", "image/png", "image/gif", 'application/octet-stream' ]
 
 
   def config
@@ -73,6 +56,9 @@ class Wco::Newspartial
   ## "af_bella"   ## bad
   ## "af_jessica" ## good
   ##
+  ## saves:
+  ##   self.audio = temp_file
+  ##
   def generate_speech
     out = HTTParty.post( "#{Wco::Setting.get('HEAD_TTS_ORIGIN')}/v1/synthesize",
       headers: {
@@ -86,7 +72,7 @@ class Wco::Newspartial
       }.to_json
     );
     out = out.body
-    # puts! out, 'out'
+    puts! out, 'head_tts output'
 
     self[:config_json] = out
     tmp = JSON.parse( out )
@@ -108,7 +94,7 @@ class Wco::Newspartial
     tmp[:active_camera] = Wco::Utils.default_studio_config.key( Wco::Utils.voice_to_avatar(voice) )
     tmp[:active_spot]   = Wco::Utils.default_studio_config.key( Wco::Utils.voice_to_avatar(voice) )
     self[:config_json]  = tmp.to_json
-    # puts! tmp, 'tmp'
+    puts! tmp, 'Done generate_speech once.'
 
     self.save!
     return tmp

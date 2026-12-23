@@ -5,4 +5,5 @@
     - @newsvideos.each do |nv|
       %li
         .d-inline-block= button_to 'x', newsvideo_path(nv), method: :delete, data: { confirm: 'Are you sure?' }
+        = link_to '[~]', edit_newsvideo_path(nv)
         = link_to nv.title, newsvideo_path(nv)

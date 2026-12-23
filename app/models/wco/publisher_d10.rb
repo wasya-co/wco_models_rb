@@ -28,12 +28,11 @@ AOL
   end
 
   ## this works, if file_entity is not present in d10.
-  def save_image image
+  def save_image photo
     publisher = self
-    # image = Wco::Photo.all.last
 
     site = publisher.site
-    image_url = image.photo.url(:small)
+    image_url = photo.photo.url(:small)
 
     uri = URI(image_url)
     image_data = Net::HTTP.get(uri)
