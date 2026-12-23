@@ -28,10 +28,10 @@ class Wco::Api::ReportsController < Wco::ApiController
 
     if params[:tags_slugs]
       tags = Wco::Tag.where( :slug.in => params[:tags_slugs] )
-      @report.tags.push(*tags)
+      @report.tag_ids += tags.map(&:id)
     end
 
-    byebug
+    # byebug
 
     if @report.save
       render json: { status: :ok, message: @report.attributes }
