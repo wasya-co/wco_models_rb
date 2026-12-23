@@ -3,7 +3,7 @@ class Wco::Api::ReportsController < Wco::ApiController
 
   before_action :decode_simple_api_key
 
-  # wrap_parameters false
+  wrap_parameters false
 
   ##
   ## PUT config, actually
@@ -27,7 +27,7 @@ class Wco::Api::ReportsController < Wco::ApiController
     authorize! :create, @report
 
     if params[:skip_by]
-      existing = Wco::Report.find_by( params[:skip_by] => params[params[:skip_by]] ) rescue nil
+      existing = Wco::Report.find_by( params[:skip_by] => params[:report][params[:skip_by]] ) rescue nil
       if existing
         puts!(existing, "already exists")
         render json: { message: 'already exists' }
