@@ -20,7 +20,7 @@ class Wco::Api::ReportsController < Wco::ApiController
   # end
 
   def create
-    params[:report][:tag_ids]&.delete ''
+    # params[:report][:tag_ids]&.delete ''
 
     @report = Wco::Report.new params[:report].permit!
     @report.author = Wco::Profile.find_by email: current_user.email
