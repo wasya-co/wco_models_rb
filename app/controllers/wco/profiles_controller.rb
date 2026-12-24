@@ -53,6 +53,7 @@ class Wco::ProfilesController < Wco::ApplicationController
   def update
     @profile = Wco::Profile.find params[:id]
     authorize! :update, @profile
+    params[:profile][:skip_tag_ids]&.delete ''
 
     # if params[:photo]
     #   photo = Photo.new :photo => params[:photo]

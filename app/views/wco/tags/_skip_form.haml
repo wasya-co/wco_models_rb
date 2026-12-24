@@ -1,3 +1,8 @@
 
 .tags--skip-form.skip-form
-  %h1 Skip Form
+  = form_for @current_profile, url: wco.profile_path( @current_profile ), method: :patch do |f|
+    = hidden_field_tag :redirect_to, request.fullpath
+    %label Skip Tags:
+    .d-inline-block
+      = f.select :skip_tag_ids, options_for_select( @tags_list.reject { |_, id| id.nil? }, selected: @current_profile.skip_tag_ids.map(&:to_s) ), {}, { class: 'select2', multiple: true }
+    = f.submit 'Save'

@@ -8,7 +8,7 @@ class Wco::LeadsetsController < Wco::ApplicationController
   ## alphabetized : )
 
   def create
-    params[:leadset][:serverhost_ids].delete ''
+    params[:leadset][:serverhost_ids]&.delete ''
     @leadset = Leadset.new params[:leadset].permit!
     authorize! :create, @leadset
     if @leadset.save

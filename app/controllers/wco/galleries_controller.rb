@@ -43,6 +43,11 @@ class Wco::GalleriesController < Wco::ApplicationController
     @page_title = 'Galleries'
     @galleries = Wco::Gallery.all.order_by( :created_at => :desc )
 
+    skip_tag_ids = current_profile.skip_tags.map(&:id)
+    if skip_tag_ids.present?
+      @galleries = @galleries.where( :tag_ids.nin => skip_tag_ids )
+    end
+
     @tags = Wco::Tag.all.order_by( slug: :asc )
 
     if params[:q]
@@ -50,7 +55,7 @@ class Wco::GalleriesController < Wco::ApplicationController
       @galleries = @galleries.where({ :name => /#{q}/i })
     end
 
-    @galleries = @galleries.per( current_profile.per_page ).page( params[:galleries_page] )
+    @galleries = @galleries.page( params[:galleries_page] ).per( current_profile.per_page )
     render '_index'
   end
 
