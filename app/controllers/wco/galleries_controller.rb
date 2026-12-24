@@ -50,7 +50,7 @@ class Wco::GalleriesController < Wco::ApplicationController
       @galleries = @galleries.where({ :name => /#{q}/i })
     end
 
-    @galleries = @galleries.page( params[:galleries_page] ).per( current_profile.per_page )
+    @galleries = @galleries.per( current_profile.per_page ).page( params[:galleries_page] )
     render '_index'
   end
 

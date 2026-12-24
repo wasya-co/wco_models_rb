@@ -27,7 +27,7 @@ AOL
 AOL
   end
 
-  ## this works, if file_entity is not present in d10.
+  ## this works...
   def save_image photo
     publisher = self
 

@@ -17,6 +17,7 @@ class Wco::Tag
 
   belongs_to :site,            class_name: '::Wco::Site',   optional: true, inverse_of: :tags
   belongs_to :sidebar_profile, class_name: 'Wco::Profile',  optional: true
+  belongs_to :skip_profile,    class_name: 'Wco::Profile',  optional: true
   has_many :email_filters,     class_name: '::WcoEmail::EmailFilter',       inverse_of: :tag
   has_many :email_templates,   class_name: '::WcoEmail::EmailTemplate',     inverse_of: :tag
   has_many :ajects,            class_name: '::WcoEmail::EmailFilterAction', inverse_of: :aject
