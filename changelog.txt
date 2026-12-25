@@ -9,4 +9,4 @@
 
 3.4.1 :: 2026-11-17 :: lets only fix studio_blue2. and it works.
 3.4.2               :: lets make substantial changes to studio_blue2.
-
+3.5.1               :: continue. spaths are now sitemap_paths. and, added tags to sitemap_paths, for gophers to note when commenting has been done'
