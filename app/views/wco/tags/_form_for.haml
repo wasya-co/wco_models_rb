@@ -1,0 +1,8 @@
+
+.tags--form-for
+  = form_for resource, url: resource_path, method: :patch do |f|
+    = hidden_field_tag :redirect_to, request.fullpath
+    %label Tags:
+    .d-inline-block
+      = f.select :tag_ids, options_for_select( @tags_list.reject { |_, id| id.nil? }, selected: resource.tag_ids.map(&:to_s) ), {}, { class: 'select2', multiple: true }
+    = f.submit 'Save'

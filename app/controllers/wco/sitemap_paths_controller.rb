@@ -4,37 +4,39 @@ class Wco::SitemapPathsController < Wco::ApplicationController
   before_action :fix_params, only: [ :create, :update ]
 
   def check
-    @spath = Wco::SitemapPath.find params[:id]
-    authorize! :check, @spath
-    @spath.check
-    redirect_to wco.spath_path(@spath)
+    @sitemap_path = Wco::SitemapPath.find params[:id]
+    authorize! :check, @sitemap_path
+    @sitemap_path.check
+    redirect_to wco.sitemap_path_path(@sitemap_path)
   end
 
   def clear
-    @spath = Wco::SitemapPath.find params[:id]
-    authorize! :clear, @spath
-    @spath.logs.destroy_all
-    redirect_to request.referrer || sites_path(@spath.site)
+    @sitemap_path = Wco::SitemapPath.find params[:id]
+    authorize! :clear, @sitemap_path
+    @sitemap_path.logs.destroy_all
+    redirect_to request.referrer || sites_path(@sitemap_path.site)
   end
 
   def create
     authorize! :create, Wco::SitemapPath
-    @spath = Wco::SitemapPath.new params[:spath].permit!
+    @sitemap_path = Wco::SitemapPath.new params[:sitemap_path].permit!
 
-    if @spath.save
+    if @sitemap_path.save
       flash_notice 'Success.'
-      redirect_to wco.site_path(params[:spath][:site_id])
+      redirect_to wco.site_path(params[:sitemap_path][:site_id])
     else
-      flash_alert "Could not save spath: #{@spath.errors.full_messages}"
+      flash_alert "Could not save sitemap path: #{@sitemap_path.errors.full_messages}"
+
+      # @site = Wco::Site.find( params[:sitemap_path][:site_id] )
       render 'new'
     end
   end
 
   def destroy
-    @spath = Wco::SitemapPath.find params[:id]
-    site_id = @spath.site_id
-    authorize! :destroy, @spath
-    if @spath.destroy
+    @sitemap_path = Wco::SitemapPath.find params[:id]
+    site_id = @sitemap_path.site_id
+    authorize! :destroy, @sitemap_path
+    if @sitemap_path.destroy
       flash_notice 'ok'
     else
       flash_alert 'No luck.'
@@ -43,31 +45,31 @@ class Wco::SitemapPathsController < Wco::ApplicationController
   end
 
   def edit
-    @spath = Wco::SitemapPath.find params[:id]
-    @site = @spath.site
-    authorize! :edit, @spath
+    @sitemap_path = Wco::SitemapPath.find params[:id]
+    @site = @sitemap_path.site
+    authorize! :edit, @sitemap_path
   end
 
   def new
     @site = Wco::Site.find( params[:site_id] )
-    @spath = Wco::SitemapPath.new site: @site
-    authorize! :new, @spath
+    @sitemap_path = Wco::SitemapPath.new site: @site
+    authorize! :new, @sitemap_path
   end
 
   def show
-    @spath = Wco::SitemapPath.find params[:id]
-    @site = @spath.site
-    authorize! :show, @spath
+    @sitemap_path = Wco::SitemapPath.find params[:id]
+    @site = @sitemap_path.site
+    authorize! :show, @sitemap_path
   end
 
 
   def update
-    @spath = Wco::SitemapPath.find params[:id]
-    authorize! :update, @spath
-    flag = @spath.update params[:spath].permit!
+    @sitemap_path = Wco::SitemapPath.find params[:id]
+    authorize! :update, @sitemap_path
+    flag = @sitemap_path.update params[:sitemap_path].permit!
     if flag
       flash_notice 'Success'
-      redirect_to site_path(@spath.site)
+      redirect_to site_path(@sitemap_path.site)
     else
       flash_alert 'No luck.'
       render action: 'edit'
@@ -81,10 +83,10 @@ class Wco::SitemapPathsController < Wco::ApplicationController
   private
 
   def fix_params
-    if params[:spath][:selectors].present?
-      params[:spath][:selectors] =  params[:spath][:selectors].split(',').strip
+    if params[:sitemap_path][:selectors].present?
+      params[:sitemap_path][:selectors] =  params[:sitemap_path][:selectors].split(',').strip
     else
-      params[:spath][:selectors] = []
+      params[:sitemap_path][:selectors] = []
     end
   end
 

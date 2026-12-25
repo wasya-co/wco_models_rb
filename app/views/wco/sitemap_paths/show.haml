@@ -2,13 +2,17 @@
 .sitemap-paths-show.maxwidth
 
   .d-flex
-    = link_to '[back to Site]', site_path(@spath.site)
-    %b.ml-3.mr-3= link_to @spath.path, spath_path(@spath)
-    = link_to '[~]', edit_spath_path(@spath)
-    = button_to 'check', check_spath_path(@spath), data: { confirm: 'Are you sure?' }
-    = button_to 'clear', clear_spath_path(@spath), data: { confirm: 'Are you sure?' }
+    = link_to '[back to Site]', site_path(@sitemap_path.site)
+    %b.ml-3.mr-3= link_to @sitemap_path.path, sitemap_path_path(@sitemap_path)
+    = link_to '[~]', edit_sitemap_path_path(@sitemap_path)
+    = button_to 'check', check_spath_path(@sitemap_path), data: { confirm: 'Are you sure?' }
+    = button_to 'clear', clear_spath_path(@sitemap_path), data: { confirm: 'Are you sure?' }
 
-  .spaths-check
+  %h5 tags:
+  .descr
+    = render 'wco/tags/index_chips', tags: @sitemap_path.tags
+
+  .sitemap_paths-check
     %ul
-      - @spath.results.each do |result|
+      - @sitemap_path.results.each do |result|
         %li= result

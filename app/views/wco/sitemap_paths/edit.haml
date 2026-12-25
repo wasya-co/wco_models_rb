@@ -3,4 +3,7 @@
   .header
     %h3.title
       Edit Spath for `#{link_to @site, site_path(@site)}`
-  = render 'form', spath: @spath
+  = render 'form', sitemap_path: @sitemap_path
+
+  %hr
+  .descr= render '/wco/tags/form_for', resource: @sitemap_path, resource_path: sitemap_path_path(@sitemap_path)

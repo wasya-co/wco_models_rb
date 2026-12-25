@@ -1,12 +1,12 @@
 
-- if spath.new_record?
-  - url = spaths_path
+- if sitemap_path.new_record?
+  - url = sitemap_paths_path
 - else
-  - url = spath_path(spath)
+  - url = sitemap_path_path(sitemap_path)
 
 .sitemap-paths--form
-  = form_for spath, url: url, as: :spath do |f|
-    = hidden_field_tag 'spath[site_id]', spath[:site_id] || params[:site_id]
+  = form_for sitemap_path, url: url do |f|
+    = hidden_field_tag 'sitemap_path[site_id]', sitemap_path[:site_id] || params[:site_id]
 
     .field.d-flex
       %label Path
@@ -19,7 +19,7 @@
     %br
     .field.d-flex
       %label selectors (.a, .b , #c)
-      = f.text_field :selectors, value: spath.selectors.join(','), class: [ 'flex-grow' ]
+      = f.text_field :selectors, value: sitemap_path.selectors.join(','), class: [ 'flex-grow' ]
     .field.d-flex
       %label meta_description
       = f.text_field :meta_description, class: [ 'flex-grow' ]

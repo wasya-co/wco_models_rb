@@ -15,6 +15,7 @@ class Wco::SitemapPath
   field :selectors,   type: Array, default: []
   field :title,       type: String
 
+  has_and_belongs_to_many :tags,    class_name: '::Wco::Tag', inverse_of: :sitemap_paths
 
   field :status,  type: String
 

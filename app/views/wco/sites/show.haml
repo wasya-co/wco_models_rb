@@ -10,12 +10,12 @@
 
       %h5.d-flex
         Sitemap Paths (#{@site.sitemap_paths.length})&nbsp;
-        = link_to '[+]', new_spath_path( site_id: @site.id )
+        = link_to '[+]', new_sitemap_path_path( site_id: @site.id )
         &nbsp;
-        = button_to 'check', check_sitemap_path( site: @site ), data: { confirm: 'Are you sure?' }
+        = button_to 'check', check_spath_path( site: @site ), data: { confirm: 'Are you sure?' }
 
       -# %hr
-      = render '/wco/sitemap_paths/index', spaths: @site.sitemap_paths
+      = render '/wco/sitemap_paths/index', sitemap_paths: @site.sitemap_paths
 
     .col-md-3
       = render '/wco/tags/header'

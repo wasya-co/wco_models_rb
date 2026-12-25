@@ -45,6 +45,12 @@
           Message Stubs (#{@tag.message_stubs.length}):
         = render '/wco_email/message_stubs/index', stubs: @tag.message_stubs.page( params[::WcoEmail::MessageStub::PAGE_PARAM_NAME] )
 
+      - if @tag.sitemap_paths.present?
+        %hr
+        %i.fa.fa-compress.collapse-expand#messageStubs
+          sitemap paths (#{@tag.sitemap_paths.length}):
+        = render '/wco/sitemap_paths/index', sitemap_paths: @tag.sitemap_paths.page( params[::WcoEmail::MessageStub::PAGE_PARAM_NAME] )
+
     - if @galleries.present?
       %hr
       %i.fa.fa-compress.collapse-expand#galleries

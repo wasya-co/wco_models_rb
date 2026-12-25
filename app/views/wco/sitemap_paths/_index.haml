@@ -7,13 +7,15 @@
       -# %td Selector
       %td Status
     %tbody
-      - spaths.each do |spath|
+      - sitemap_paths.each do |spath|
         %tr
           %td
-            = link_to '[~]', edit_spath_path(spath)
-            .d-inline-block= button_to 'X', spath_path(spath), method: :delete, data: { confirm: 'Are you sure?' }
+            = link_to '[view]', sitemap_path_path(spath)
+            = link_to '[~]', edit_sitemap_path_path(spath)
+            .d-inline-block= button_to 'X', sitemap_path_path(spath), method: :delete, data: { confirm: 'Are you sure?' }
             .d-inline-block= button_to 'check', check_spath_path(spath), method: :get
-            = link_to "#{@site.origin}#{spath.path}","#{@site.origin}#{spath.path}", target: :_blank
+            = link_to "[go]","#{spath.site.origin}#{spath.path}", target: :_blank
+            = "#{spath.site.origin}#{spath.path}"
             - if spath.redirect_to
               %div
                 \-> &nbsp;

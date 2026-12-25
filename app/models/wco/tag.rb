@@ -26,6 +26,7 @@ class Wco::Tag
   has_and_belongs_to_many :galleries,     class_name: '::Wco::Gallery'
   has_and_belongs_to_many :leads,         class_name: '::Wco::Lead',    index: true
   has_and_belongs_to_many :leadsets,      class_name: '::Wco::Leadset'
+  has_and_belongs_to_many :sitemap_paths, class_name: '::Wco::SitemapPath'
   has_many :logs, inverse_of: :obj
   has_and_belongs_to_many :message_stubs, class_name: '::WcoEmail::MessageStub'
   has_and_belongs_to_many :newsvideos, class_name: '::Wco::Newsvideo'
