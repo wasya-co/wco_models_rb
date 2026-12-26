@@ -1,20 +1,66 @@
 
 body.theme-dark {
   --text-color: #eee;
+  --bg-color: #222;
+  --bg-more-color: #444;
 
-  background: #222;
-  color: #ccc;
 
-  a {
-    // color: #d30048;
+
+  /* --emphasis-color: #009900;
+  --emphasis-less-color: #3f8b8a;
+  --emphasis-lod-color: #ffbf80;
+
+  --footer-bg: #b3b3b3;
+  --footer-2-bg: rgba(48,48,48, 0.7);
+
+  --header-bg: transparent;
+  --header-scrolled-bg: white;
+
+  --header-link-color: white;
+  --header-scrolled-link-color: black;
+
+  --link-color: #009900;
+  --link-2-color: var(--link-color);
+
+  --text-color: #eee;
+  --text-less-color: #666;
+  --text-lesser-color: #ccc;
+  --text-more-color: var(--emphasis-less-color);
+  --text-morere-color: var(--emphasis-color); */
+
+
+
+}
+
+:root {
+  /* defaults */
+  --header-menu-hover-bg: var(--header-bg);
+  --header-menu-hover-scrolled-bg: var(--header-scrolled-bg);
+
+  /* aliases */
+  --bg-2-color: var(--bg-more-color);
+
+  --emphasis-2-color: var(--emphasis-less-color);
+
+  --text-2-color: var(--text-less-color);
+  --text-3-color: var(--text-lesser-color);
+
+  /* only bootstrap 5 */
+  --bs-link-color: var(--link-color);
+  --bs-link-hover-color: var(--link-2-color);
+}
+
+
+
+
+
+
+  /* a {
     color: #00c5b7;
   }
-
   input,
   select,
   textarea {
-    background: #333;
-    color: #ccc;
-  }
-
-}
+    background: var(--bg-color);
+    color: var(--text-color);
+  } */

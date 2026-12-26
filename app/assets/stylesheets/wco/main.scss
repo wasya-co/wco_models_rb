@@ -1,11 +1,23 @@
 
-// label {
-//   display: block;
-// }
 
-// .tmp-1 {
-//   float: right;
-// }
+// $enable-important-utilities: false;
+
+
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+a {
+  color: var(--link-color);
+}
+
+input,
+select,
+textarea {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
 
 hr {
   border-top: 1px solid red;
@@ -20,7 +32,17 @@ textarea {
   min-height: 300px;
 }
 
+
+
+
+
 /* A */
+
+.application--main-header.development {
+  background: url('//wasyaco.com/wp-content/uploads/2024/02/weather-bg-development.png'),
+    linear-gradient(90deg, pink, rgba(255,255,255,0) 5% );
+}
+
 
 .absolute {
   border: 1px solid red;
@@ -34,6 +56,14 @@ textarea {
 }
 
 /* B */
+
+.bold {
+  font-weight: bold;
+}
+.border-bottom {
+  border-bottom: 1px solid grey !important;
+}
+
 
 .blue {
   color: blue;
@@ -95,8 +125,6 @@ table.no-padding {
   }
 }
 
-
-
 /* C */
 
 .code,
@@ -113,6 +141,7 @@ textarea.monospace {
 .crossout {
   text-decoration: line-through;
 }
+
 
 /* D */
 
@@ -153,6 +182,28 @@ textarea.monospace {
 
 .field_with_errors {
   flex-grow: 1;
+}
+
+
+.field {
+  border-bottom: 1px solid gray;
+  border-left: 1px solid gray;
+
+  display: flex;
+
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+
+  padding: 0.5em;
+
+  input[type=text] {
+    flex-grow: 1;
+  }
+
+  label {
+    margin-right: 0.5em;
+    min-width: 100px;
+  }
 }
 
 /* G */
@@ -220,6 +271,22 @@ input[type=file] {
 
 /* M */
 
+.main-footer {
+  border-top: 2px solid #6395b9;
+}
+
+.main-header {
+  border-bottom: 2px solid #6395b9;
+
+  li {
+    display: flex;
+
+    input[name='q'] {
+      width: 20px;
+    }
+  }
+}
+
 .fixed-container, /* _TODO: take the definition from drupal */
 .maxwidth {
   width: 1200px;
@@ -247,6 +314,7 @@ input[type=file] {
     width: 4em;
   }
 }
+
 /* P */
 
 .padded {
@@ -315,7 +383,32 @@ table thead.sticky {
   }
 }
 
+
+.select2 {
+  min-width: 200px;
+  color: var(--text-color);
+}
+.select2-selection__choice {
+  background: var(--bg-color);
+}
+.select2-container--default {
+  .select2-selection--multiple {
+    background: var(--bg2-color);
+
+    .select2-selection__choice {
+      background: var(--bg-color);
+    }
+  }
+}
+
 /* T */
+
+td.tags {
+  min-width: 200px;
+}
+.table {
+  color: var(--text-color);
+}
 
 .title {
   word-break: break-word;
@@ -360,3 +453,4 @@ table thead.sticky {
 .w-600px {
   width: 500px;
 }
+

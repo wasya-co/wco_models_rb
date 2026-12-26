@@ -1,8 +1,54 @@
 
-
 body.theme-light {
-  --wco-color-1:         #ff6666;
-  --wco-color-1contrast: #ffffcc; /* #0073e6; */
-  --wco-color-2:         #009999;
-  --wco-color-2contrast: #ffffcc;
+  --bg-color: #eee;
+  --bg-more-color: #dedede;
+
+  --bg-lod-color: #262626;
+  --bg-more-lod-color: #404040;
+  --bg-more2-lod-color: rgba(0,0,0, 0.5);
+
+  --text-lod-color: #ccc;
+
+  --emphasis-color: #009900; /* primary color?! */
+  --emphasis-less-color: #3f8b8a;
+  --emphasis-lod-color: #ffbf80;
+
+  /* footer */
+  --footer-bg: #b3b3b3;
+  /* last footer */
+  --footer-2-bg: rgba(48,48,48, 0.7);
+
+  --header-bg: transparent;
+  --header-scrolled-bg: white;
+
+  --header-link-color: white;
+  --header-scrolled-link-color: black;
+
+  --link-color: #009900;
+  --link-2-color: var(--link-color); /* hover, ... */
+
+  --text-color: #eee;
+  --text-less-color: #666;
+  --text-lesser-color: #ccc;
+  --text-more-color: var(--emphasis-less-color);
+  --text-morere-color: var(--emphasis-color);
+
+
+
+  /* a {
+    color: #00c5b7;
+  }
+  input,
+  select,
+  textarea {
+    background: var(--bg-color);
+    color: var(--text-color);
+  } */
+
+
 }
+
+
+
+
+

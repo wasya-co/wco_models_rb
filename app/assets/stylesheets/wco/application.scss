@@ -5,82 +5,20 @@
  *
  *= require ../light_theme
  *= require ../dark_theme
- *= require_tree .
- *= require ../production_theme
- *= require_self
+
+ *= require ./alerts_notices
+ *= require ./Card
+ *= require ./chip
+ *= require ./conversations
+ *= require ./galleries
+ *= require ./leads_leadsets
+ *= require ./main
+ *= require ./newsvideos
+ *= require ./office_action_templates
+ *= require ./pagination
+ *= require ./photos
+ *= require ./sitemaps
+ *= require ./studio
+ *= require ./videos
+
 **/
-
-// $enable-important-utilities: false;
-
-.table {
-  color: var(--text-color);
-}
-
-/* A */
-
-.application--main-header.development {
-  background: url('//wasyaco.com/wp-content/uploads/2024/02/weather-bg-development.png'),
-    linear-gradient(90deg, pink, rgba(255,255,255,0) 5% );
-}
-
-/* B */
-
-.bold {
-  font-weight: bold;
-}
-.border-bottom {
-  border-bottom: 1px solid grey !important;
-}
-
-/* F */
-
-.field {
-  border-bottom: 1px solid gray;
-  border-left: 1px solid gray;
-
-  display: flex;
-
-  margin-top: 1em;
-  margin-bottom: 0.5em;
-
-  padding: 0.5em;
-
-  input[type=text] {
-    flex-grow: 1;
-  }
-
-  label {
-    margin-right: 0.5em;
-    min-width: 100px;
-  }
-}
-
-/* M */
-
-.main-footer {
-  border-top: 2px solid #6395b9;
-}
-
-.main-header {
-  border-bottom: 2px solid #6395b9;
-
-  li {
-    display: flex;
-
-    input[name='q'] {
-      width: 20px;
-    }
-  }
-}
-
-/* S */
-
-.select2 {
-  min-width: 200px;
-}
-
-/* T */
-
-td.tags {
-  min-width: 200px;
-}

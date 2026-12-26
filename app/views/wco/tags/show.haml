@@ -16,6 +16,8 @@
         - if @tag.parent
           parent: #{link_to @tag.parent, wco.tag_path(@tag.parent)}
 
+    .descr= render '/wco/tags/skip_form'
+
     - if @tag.sons.present?
       %hr
       %i.fa.fa-compress.collapse-expand#tags
