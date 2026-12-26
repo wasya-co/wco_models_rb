@@ -123,6 +123,15 @@ class Wco::TagsController < Wco::ApplicationController
 
     @conversations, @messages, _ = WcoEmail::Conversation.load_conversations_messages_tag_by_params_and_profile( {tagname: @tag.slug}, current_profile )
 
+    skip_tag_ids = current_profile.skip_tags.map(&:id)
+    if skip_tag_ids.present?
+      @galleries = @galleries.where( :tag_ids.nin => skip_tag_ids )
+      @leads     = @leads.where( :tag_ids.nin => skip_tag_ids )
+      @leadsets  = @leadsets.where( :tag_ids.nin => skip_tag_ids )
+      @reports   = @reports.where( :tag_ids.nin => skip_tag_ids )
+    end
+
+
     # render params['template'] || 'show'
   end
 

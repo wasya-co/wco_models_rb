@@ -2,25 +2,42 @@
 - config ||= {}
 
 .reports--index
-  = paginate reports, :param_name => :reports_page, :views_prefix => 'wco'
-  - reports.each do |report|
-    .Card
-      .d-flex.no-align
-        .thumb
-          - if report.image_thumb
-            = image_tag report.image_thumb.photo.url(:thumb)
+  = form_tag update_many_path do
+    = hidden_field_tag :resource_class, '::Wco::Report'
 
+    = render '/wco/tags/list_chips', tags: @tags
 
-        .flex-row
-          = button_to '[x]', report_path(report), method: :delete, data: { confirm: 'Are you sure?' }
-          = link_to '[~]', edit_report_path(report)
-          .a
-            = link_to report.title, report_path(report)
-            %br
-            .gray slug: `#{report.slug}`
-            .gray.mini= report.id
-            - if !config[:skip_tags]
-              .flex-row
-                = render '/wco/tags/list_chips', tags: report.tags
+    = submit_tag 'Add Tags', data: { confirm: 'Are you sure?' }
+    &nbsp;&nbsp;
+    .d-inline-block.descr
+      %label or remove?
+      = check_box_tag :remove
+      = submit_tag 'Tags', data: { confirm: 'Are you sure?' }
 
-  = paginate reports, :param_name => :reports_page, :views_prefix => 'wco'
+    - if reports.respond_to? :total_pages
+      = paginate reports, :param_name => :reports_page, :views_prefix => 'wco'
+
+    = render '/wco/select_all'
+
+    - reports.each do |report|
+      .Card
+        .d-flex.no-align
+          .thumb
+            - if report.image_thumb
+              = image_tag report.image_thumb.photo.url(:thumb)
+          .flex-row
+            = check_box_tag 'report_ids[]', report.id, nil, { class: 'i-sel' }
+            -## this conflicts with bulk actions.
+            -# = button_to '[x]', report_path(report), method: :delete, data: { confirm: 'Are you sure?' }
+            = link_to '[~]', edit_report_path(report)
+            .a
+              = link_to report.title, report_path(report)
+              %br
+              .gray slug: `#{report.slug}`
+              .gray.mini= report.id
+              - if !config[:skip_tags]
+                .flex-row
+                  = render '/wco/tags/list_chips', tags: report.tags
+
+    - if reports.respond_to? :total_pages
+      = paginate reports, :param_name => :reports_page, :views_prefix => 'wco'

@@ -47,11 +47,15 @@ class Wco::ReportsController < Wco::ApplicationController
     authorize! :index, Wco::Report
     @reports = Wco::Report.all.order_by(created_at: :desc)
 
+    skip_tag_ids = current_profile.skip_tags.map(&:id)
+    if skip_tag_ids.present?
+      @reports = @reports.where( :tag_ids.nin => skip_tag_ids )
+    end
+
     if params[:q]
       q = URI.decode(params[:q])
       @reports = @reports.where({ :title => /#{q}/i })
     end
-
 
     @reports = @reports.page( params[:reports_page] ).per( current_profile.per_page )
   end
@@ -234,6 +238,10 @@ class Wco::ReportsController < Wco::ApplicationController
     end
     redirect_to action: 'index'
   end
+
+
+
+
 
   ##
   ## private

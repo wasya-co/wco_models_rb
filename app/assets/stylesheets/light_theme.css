@@ -27,7 +27,7 @@ body.theme-light {
   --link-color: #009900;
   --link-2-color: var(--link-color); /* hover, ... */
 
-  --text-color: #eee;
+  --text-color: ##333;
   --text-less-color: #666;
   --text-lesser-color: #ccc;
   --text-more-color: var(--emphasis-less-color);

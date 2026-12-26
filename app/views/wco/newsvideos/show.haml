@@ -21,7 +21,7 @@
     %li
       .d-inline-block= button_to 'generate all video', newsvideo_generate_all_video_path(@newsvideo), :data => { :confirm => 'Are you sure?' }
     %li
-      .d-inline-block= button_to 'generate - only combine', generate_newsvideo_path(@newsvideo), :data => { :confirm => 'Are you sure?' }
+      .d-inline-block= button_to 'generate - only combine', newsvideo_generate_combine_path(@newsvideo), :data => { :confirm => 'Are you sure?' }
 
 
   - if @newsvideo.generated_video.present?

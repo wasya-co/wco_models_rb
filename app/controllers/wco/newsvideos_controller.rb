@@ -111,18 +111,21 @@ class Wco::NewsvideosController < Wco::ApplicationController
     authorize! :edit, @newsvideo
   end
 
-  def generate
+
+
+
+
+  def generate_all
     @newsvideo = Wco::Newsvideo.unscoped.find params[:id]
     authorize! :edit, @newsvideo
 
     Rails.env.production? ?
-      Wco::NewsvideoCombineJob.perform_async(@newsvideo.id.to_s) :
-      Wco::NewsvideoCombineJob.perform_sync( @newsvideo.id.to_s)
+      Wco::NewsvideoAllJob.perform_async(@newsvideo.id.to_s) :
+      Wco::NewsvideoAllJob.perform_sync( @newsvideo.id.to_s)
 
-    flash_notice 'Scheduled.'
+    flash_notice 'Scheduled generate-all.'
     redirect_to request.referrer || { action: 'show', id: @newsvideo.id }
   end
-
 
   def generate_all_audio
     @newsvideo = Wco::Newsvideo.unscoped.find params[:id]
@@ -164,6 +167,18 @@ class Wco::NewsvideosController < Wco::ApplicationController
 
     render json: { status: :ok, message: 'scheduled the run on pc-ai' }
     # redirect_to action: 'show', newsvideo_id: params[:id]
+  end
+
+  def generate_combine
+    @newsvideo = Wco::Newsvideo.unscoped.find params[:id]
+    authorize! :edit, @newsvideo
+
+    Rails.env.production? ?
+      Wco::NewsvideoCombineJob.perform_async(@newsvideo.id.to_s) :
+      Wco::NewsvideoCombineJob.perform_sync( @newsvideo.id.to_s)
+
+    flash_notice 'Scheduled generate-combine.'
+    redirect_to request.referrer || { action: 'show', id: @newsvideo.id }
   end
 
   def index

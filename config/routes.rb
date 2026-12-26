@@ -84,15 +84,14 @@ Wco::Engine.routes.draw do
 
   resources :newsvideo_events
 
+  match 'newsvideos/:id/generate-all',          to: 'newsvideos#generate_all',          as: :newsvideo_generate_all,          via: [ :get, :post ]
+  match 'newsvideos/:id/generate-all-audio',    to: 'newsvideos#generate_all_audio',    as: :newsvideo_generate_all_audio,    via: [ :get, :post ]
+  match 'newsvideos/:id/generate-all-video',    to: 'newsvideos#generate_all_video',    as: :newsvideo_generate_all_video,    via: [ :get, :post ]
+  match 'newsvideos/:id/generate-combine',      to: 'newsvideos#generate_combine',      as: :newsvideo_generate_combine,      via: [ :get, :post ]
   match 'newsvideos/:id/generate-illustration', to: 'newsvideos#generate_illustration', as: :newsvideo_generate_illustration, via: [ :get, :post ]
-  match 'newsvideos/:id/generate-all-audio',    to: 'newsvideos#generate_all_audio',    as: :newsvideo_generate_all_audio, via: [ :get, :post ]
-  match 'newsvideos/:id/generate-all-video',    to: 'newsvideos#generate_all_video',    as: :newsvideo_generate_all_video, via: [ :get, :post ]
-  post  'newsvideos/:id/generate', to: 'newsvideos#generate', as: :generate_newsvideo
   post  'newsvideos/:id/split',    to: 'newsvideos#split',    as: :split_newsvideo
   post  'newsvideos/:id/add-image-as-overlay', to: 'newsvideos#add_image_as_overlay'
   resources :newsvideos
-
-  resources :obfuscated_redirects
 
   post 'office_action_templates',             to: 'office_action_templates#update'
   post 'office_action_templates/perform',     to: 'office_action_templates#perform', as: :oats_perform ## from the mailbox, the oat id is passed as a body param.
@@ -124,6 +123,8 @@ Wco::Engine.routes.draw do
   match 'reports/:id/rewrite',     to: 'reports#rewrite',     as: :report_rewrite,     via: [ :get, :post ]
   post  'reports/:id/md-to-html',  to: 'reports#md_to_html',  as: :report_md_to_html
   resources :reports
+
+  post  'resource/update',          to: 'application#update_many', as: :update_many
 
   post 'sites/:id/check_sitemap', to: 'sites#check_sitemap', as: :check_sitemap
   resources :sites

@@ -76,6 +76,6 @@
       %i.fa.fa-compress.collapse-expand#reports
         Reports: (#{@reports.length}):
       .d-flex
-        = render '/wco/reports/index', reports: @reports.page( params[::Wco::Report::PAGE_PARAM_NAME] ), config: { skip_tags: true }
+        = render '/wco/reports/index', reports: @reports.page( params[::Wco::Report::PAGE_PARAM_NAME] ) # , config: { skip_tags: true }
 
 

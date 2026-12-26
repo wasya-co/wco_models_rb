@@ -5,13 +5,12 @@ body.theme-dark {
   --bg-more-color: #444;
 
 
-
-  /* --emphasis-color: #009900;
+  --emphasis-color: #009900;
   --emphasis-less-color: #3f8b8a;
   --emphasis-lod-color: #ffbf80;
 
   --footer-bg: #b3b3b3;
-  --footer-2-bg: rgba(48,48,48, 0.7);
+  --footer2-bg: rgba(48,48,48, 0.7);
 
   --header-bg: transparent;
   --header-scrolled-bg: white;
@@ -20,13 +19,13 @@ body.theme-dark {
   --header-scrolled-link-color: black;
 
   --link-color: #009900;
-  --link-2-color: var(--link-color);
+  --link2-color: var(--link-color);
 
   --text-color: #eee;
   --text-less-color: #666;
-  --text-lesser-color: #ccc;
+  --text-less2-color: #ccc;
   --text-more-color: var(--emphasis-less-color);
-  --text-morere-color: var(--emphasis-color); */
+  --text-more2-color: var(--emphasis-color);
 
 
 
@@ -38,12 +37,12 @@ body.theme-dark {
   --header-menu-hover-scrolled-bg: var(--header-scrolled-bg);
 
   /* aliases */
-  --bg-2-color: var(--bg-more-color);
+  --bg2-color: var(--bg-more-color);
 
-  --emphasis-2-color: var(--emphasis-less-color);
+  --emphasis2-color: var(--emphasis-less-color);
 
-  --text-2-color: var(--text-less-color);
-  --text-3-color: var(--text-lesser-color);
+  --text2-color: var(--text-less-color);
+  --text3-color: var(--text-lesser-color);
 
   /* only bootstrap 5 */
   --bs-link-color: var(--link-color);
@@ -53,14 +52,3 @@ body.theme-dark {
 
 
 
-
-
-  /* a {
-    color: #00c5b7;
-  }
-  input,
-  select,
-  textarea {
-    background: var(--bg-color);
-    color: var(--text-color);
-  } */

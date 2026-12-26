@@ -36,15 +36,20 @@ class Wco::NewsvideoAllJob
     end
 
     ## combine
-    @newsvideo.only_combine
-
-    ## post to drupal
-    if @newsvideo.generated_video
-      tag_to_publish = Wco::Tag.find_by slug: 'to-piousbox_com'
-      @newsvideo.tag_ids.push tag_to_publish
-      @newsvideo.save!
+    out = @newsvideo.newspartials.map { |np| np.video.class.name }.uniq
+    if out == [ 'Wco::Video' ]
+      @newsvideo.only_combine
     end
 
+    ## this must be a separate job:
+    ##
+    ## post to drupal
+    # if @newsvideo.generated_video
+    #   # tag_to_publish = Wco::Tag.find_by slug: 'to-piousbox_com'
+    #   # @newsvideo.tag_ids.push tag_to_publish
+    #   @newsvideo.save!
+    # end
+    ##
     ## tag as done.
     # tag = Wco::Tag.find_by slug: 'to-...-done'
     # @newsvideo.tag_ids.delete tag.id_to_s

@@ -3,8 +3,9 @@
 .Chip {
   white-space: nowrap;
 
-  background: var(--wco-color-2);
+  background: var(--bg-color);
   border-radius: 1em 0 0 1em;
+  border: 1px solid var(--emphasis-color);
 
   color: var(--wco-color-2contrast);
   a {

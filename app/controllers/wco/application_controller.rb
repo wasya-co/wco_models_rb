@@ -107,6 +107,34 @@ class Wco::ApplicationController < ActionController::Base
     redirect_back fallback_location: root_path
   end
 
+
+  def update_many
+    cls = params[:resource_class].constantize
+    authorize! :update, cls
+    items = cls.where( :id.in => params[:report_ids] )
+
+    tags = Wco::Tag.where( :id.in => params[:tag_ids] )
+
+    if params[:remove]
+      items.each do |item|
+        tags.each do |tag|
+          item.tags.delete tag
+        end
+        item.save
+      end
+    else
+      items.each do |item|
+        item.tags.push tags
+        item.save
+      end
+    end
+
+    flash_notice 'Unknown outcome, no exception raised.'
+    redirect_to request.referrer
+  end
+
+
+
   ##
   ## private
   ##
