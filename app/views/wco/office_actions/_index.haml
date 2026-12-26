@@ -8,8 +8,9 @@
       = link_to '[~]', edit_office_action_path(oa)
       &nbsp;
       = link_to oa.slug, office_action_path(oa)
-      &nbsp;
-      = button_to 'do run', run_office_action_path(oa), data: { confirm: 'Are you sure?' }
+      -## this button isn't connected to reality - run OAT.perform instead.
+      -# &nbsp;
+      -# = button_to 'do run', run_office_action_path(oa), data: { confirm: 'Are you sure?' }
       %ul
         %li
           .gray.mini= oa.id

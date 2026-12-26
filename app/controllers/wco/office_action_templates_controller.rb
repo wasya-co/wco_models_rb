@@ -26,7 +26,9 @@ class Wco::OfficeActionTemplatesController < Wco::ApplicationController
     @oat = OAT.find params[:id]
     authorize! :run, @oat
 
-    @conversations = WcoEmail::Conversation.find( params[:conversation_ids] ) if params[:conversation_ids].present?
+    if params[:conversation_ids].present?
+      @conversations = WcoEmail::Conversation.find( params[:conversation_ids] )
+    end
 
     if 'rb' == @oat.action_type
       out = eval( @oat.action_exe )
