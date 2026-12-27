@@ -173,6 +173,7 @@ class Wco::GalleriesController < Wco::ApplicationController
   end
 
   def set_lists
+    super
     @galleries_list = Wco::Gallery.list
     @tags_list = Wco::Tag.list
   end

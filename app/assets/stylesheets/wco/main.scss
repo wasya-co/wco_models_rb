@@ -18,6 +18,17 @@ textarea {
   background: var(--bg-color);
   color: var(--text-color);
 }
+input[type=text] {
+  border: 1px solid var(--text-color);
+  border-radius: 5px;
+  padding: 5px;
+  margin: 5px;
+}
+.application--main-header input[type=text] {
+  padding: 0;
+  margin: 0 5px;
+}
+
 
 hr {
   border-top: 1px solid red;

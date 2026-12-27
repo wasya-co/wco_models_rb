@@ -249,6 +249,7 @@ class Wco::ReportsController < Wco::ApplicationController
   private
 
   def set_lists
+    super
     @tags_list = Wco::Tag.list
     @newsvideos_list = Wco::Newsvideo.list
   end
