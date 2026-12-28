@@ -4,8 +4,11 @@
   = link_to '[+]', wco.new_sidebar_tag_path
   (#{@sidebar_tags.length}):
   %ul.mr-2
-    - @sidebar_tags.each do |si_tag|
-      %li.text-nowrap= link_to si_tag, wco.tag_show2_path(si_tag)
+    - @sidebar_tags.each do |tag|
+      %li.text-nowrap
+        = link_to tag,    wco.tag_show2_path(tag)
+        = link_to '[convs]', wco_email.conversations_in_path( tag.slug )
+        = link_to "not",     wco_email.conversations_not_in_path( tag.slug )
 
   %i.fa.fa-compress.collapse-expand{ id: 'allTags' } all tags:
   %ul.tags-list

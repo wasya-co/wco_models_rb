@@ -10,6 +10,9 @@
     = render 'wco/tags/actions', resource: 'Wco::Leadset'
 
   = render '/wco/search', path: leadsets_path
+
+  .descr= render '/wco/tags/skip_form'
+
   = paginate @leadsets, :param_name => :leadsets_page, :views_prefix => 'wco'
   %table.bordered
     %thead

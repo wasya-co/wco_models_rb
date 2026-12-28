@@ -29,9 +29,6 @@ body.theme-dark {
 
 
 
-}
-
-:root {
   /* defaults */
   --header-menu-hover-bg: var(--header-bg);
   --header-menu-hover-scrolled-bg: var(--header-scrolled-bg);

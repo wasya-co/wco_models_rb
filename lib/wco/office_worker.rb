@@ -1,4 +1,0 @@
-
-class Wco::OfficeWorker
-
-end

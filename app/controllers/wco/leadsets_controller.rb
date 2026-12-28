@@ -47,6 +47,7 @@ class Wco::LeadsetsController < Wco::ApplicationController
         return redirect_to action: :show, id: @leadsets[0][:id]
       end
     end
+    @leadsets = skip_tags_for( @leadsets )
     @leadsets = @leadsets.page( params[:leadsets_page] ).per( current_profile.per_page )
   end
 

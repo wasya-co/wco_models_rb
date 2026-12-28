@@ -1,9 +1,12 @@
 
 .leads-index.maxwidth
-  = form_tag leads_path, method: :get do
-    = select_tag :q_tag_ids, options_for_select(@tags_list, selected: params[:q_tag_ids]), { class: :select2, multiple: true }
-    = submit_tag 'tag-search'
-  %hr
+
+  .descr
+    = form_tag leads_path, method: :get, class: 'd-flex' do
+      = select_tag :q_tag_ids, options_for_select(@tags_list, selected: params[:q_tag_ids]), { class: :select2, multiple: true }
+      = submit_tag 'tag-search'
+
+  .descr= render '/wco/tags/skip_form'
 
   .header
     %h2.title

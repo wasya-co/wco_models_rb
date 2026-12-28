@@ -80,8 +80,8 @@ class Wco::LeadsController < Wco::ApplicationController
         return
       end
     end
-
     @leads = @leads.includes( :tags )
+    @leads = skip_tags_for( @leads )
     @leads = @leads.page( params[:leads_page ] ).per( current_profile.per_page )
   end
 

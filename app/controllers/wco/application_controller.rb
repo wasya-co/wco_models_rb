@@ -194,4 +194,12 @@ class Wco::ApplicationController < ActionController::Base
     @tags_list    = Wco::Tag.list
   end
 
+  def skip_tags_for resource
+    skip_tag_ids = current_profile.skip_tags.map(&:id)
+    if skip_tag_ids.present?
+      resource = resource.where( :tag_ids.nin => skip_tag_ids )
+    end
+    resource
+  end
+
 end

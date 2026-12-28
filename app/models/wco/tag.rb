@@ -74,14 +74,16 @@ class Wco::Tag
     find_or_create_by({ slug: TRASH })
   end
 
-  ## necessary tags:
+  REQUIRED_TAGS = %w|
+    email
+    inbox trash spam not-spam bounce bounced donotsend
+    to-review to-review-done
+    to-newsvideo to-newsvideo-done
+    to-piousbox_com to-piousbox_com-done
+    to-wasyaco_com to-wasyaco_com-done
+    to-iron-warbler_com to-iron-warbler_com-done
+|;
 =begin
-  inbox trash spam not-spam bounce bounced donotsend
-  to-review to-review-done
-  to-newsvideo to-newsvideo-done
-  to-piousbox_com to-piousbox_com-done
-  to-wasyaco_com to-wasyaco_com-done
-  to-iron-warbler_com to-iron-warbler_com-done
   Illustration.
 =end
 

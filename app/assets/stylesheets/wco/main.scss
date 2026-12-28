@@ -8,7 +8,8 @@ body {
   color: var(--text-color);
 }
 
-a {
+a,
+a.btn {
   color: var(--link-color);
 }
 
@@ -399,9 +400,6 @@ table thead.sticky {
   min-width: 200px;
   color: var(--text-color);
 }
-.select2-selection__choice {
-  background: var(--bg-color);
-}
 .select2-container--default {
   .select2-selection--multiple {
     background: var(--bg2-color);
@@ -410,6 +408,23 @@ table thead.sticky {
       background: var(--bg-color);
     }
   }
+}
+
+
+.select2-container--default .select2-results__option[aria-selected=true],
+.select2-container--default .select2-selection--single,
+.select2-search--dropdown  {
+  background: var(--bg2-color);
+}
+.select2-results__options {
+  background: var(--bg-color);
+
+  .select2-results__option {
+    color: var(--text-color);
+  }
+}
+.select2-selection__choice {
+  background: var(--bg-color);
 }
 
 /* T */

@@ -46,8 +46,10 @@
               .a= lead.phone   if lead.phone.present?
               .a= lead.address if lead.address.present?
             %td.tags
-              - lead.tags.each do |tag|
-                .chip= tag.to_s
+              = render 'wco/tags/index_chips', tags: lead.tags
+              -# - lead.tags.each do |tag|
+              -#   .chip= tag.to_s
+
             %td= lead.created_at.to_s[0..10]
 
 
