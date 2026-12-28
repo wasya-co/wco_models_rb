@@ -117,22 +117,15 @@ class Wco::TagsController < Wco::ApplicationController
     authorize! :show, @tag
 
     @galleries = @tag.galleries.page( params[:galleries_page] ).per( current_profile.per_page )
+    @galleries = skip_tags_for( @galleries )
     @leads     = @tag.leads.page( params[::Wco::Lead::PAGE_PARAM_NAME] ).per( current_profile.per_page )
+    @leads     = skip_tags_for( @leads )
     @leadsets  = @tag.leadsets.page( params[::Wco::Leadset::PAGE_PARAM_NAME] ).per( current_profile.per_page )
+    @leadsets  = skip_tags_for( @leadsets )
     @reports   = @tag.reports.page( params[:reports_page] ).per( current_profile.per_page )
-
+    @reports   = skip_tags_for( @reports )
     @conversations, @messages, _ = WcoEmail::Conversation.load_conversations_messages_tag_by_params_and_profile( {tagname: @tag.slug}, current_profile )
-
-    skip_tag_ids = current_profile.skip_tags.map(&:id)
-    if skip_tag_ids.present?
-      @galleries = @galleries.where( :tag_ids.nin => skip_tag_ids )
-      @leads     = @leads.where( :tag_ids.nin => skip_tag_ids )
-      @leadsets  = @leadsets.where( :tag_ids.nin => skip_tag_ids )
-      @reports   = @reports.where( :tag_ids.nin => skip_tag_ids )
-    end
-
-
-    # render params['template'] || 'show'
+    @conversations               = skip_tags_for( @conversations )
   end
 
   def update
