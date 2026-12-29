@@ -54,25 +54,23 @@ class WcoEmail::ApplicationMailer < ActionMailer::Base
     end
 
     ## for binding only
-    @lead        = @ctx.lead
-    lead = @lead
-    @leadset     = @ctx.lead.leadset
-    leadset = @leadset
+    @lead     = @ctx.lead
+    lead      = @lead
+    @leadset  = @ctx.lead.leadset
+    leadset   = @leadset
     rendered_subject = ERB.new( @ctx.subject ).result( binding )
 
     if @ctx.lead.leadset.mangle_subject || @ctx.email_template.mangle_subject
       ## From: https://www.ascii-code.com/
       n1 = 33
       n2 = 64
-      ch1 = ( rand(n2-n1)+n1 ).chr # ('UTF-8')
+      ch1 = ( rand(n2-n1)+n1 ).chr ## ('UTF-8')
       ch2 = ( rand(n2-n1)+n1 ).chr
-
       if rendered_subject.last.ord >= n1 &&
          rendered_subject.last.ord <= n2
         space_idx = rendered_subject.rindex(/ /)
         rendered_subject = rendered_subject[0...space_idx]
       end
-
       rendered_subject = "#{rendered_subject} #{ ch1 }#{ ch2 }"
     end
 
@@ -91,6 +89,8 @@ class WcoEmail::ApplicationMailer < ActionMailer::Base
       port:      profile.smtp_port,
       user_name: profile.smtp_username,
     };
+
+    headers['x-utm-cid'] = @lead.id.to_s
 
     mail( from:    @ctx.from_email,
           to:      @ctx.to_email,

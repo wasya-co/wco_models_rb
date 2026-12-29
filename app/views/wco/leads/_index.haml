@@ -8,5 +8,5 @@
         = image_tag lead.photo.photo.url(:thumb) if lead.photo
         = link_to lead, wco.lead_path(lead)
         = link_to '[~]', wco.edit_lead_path(lead)
-        <b>Tags3:</b>
+        <b>Tags:</b>
         = render 'wco/tags/index_chips', tags: lead.tags

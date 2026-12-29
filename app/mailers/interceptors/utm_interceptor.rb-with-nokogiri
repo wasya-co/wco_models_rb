@@ -1,0 +1,34 @@
+
+class UtmInterceptor
+  def self.delivering_email(message)
+    user_id = message['X-UTM-User-ID']&.value
+    return unless user_id
+
+    if message.html_part
+      message.html_part.body = append_utm(message.html_part.body.decoded, user_id)
+    elsif message.mime_type == 'text/html'
+      message.body = append_utm(message.body.decoded, user_id)
+    end
+  end
+
+  def self.append_utm(html, user_id)
+    doc = Nokogiri::HTML.fragment(html)
+
+    doc.css('a[href]').each do |link|
+      uri = URI.parse(link['href'])
+
+      next unless uri.is_a?(URI::HTTP)
+
+      params = URI.decode_www_form(uri.query || '')
+      params.reject! { |key, _| key == 'utm_source' }
+      params << ['utm_source', user_id.to_s]
+
+      uri.query = URI.encode_www_form(params)
+      link['href'] = uri.to_s
+    rescue URI::InvalidURIError
+      next
+    end
+
+    doc.to_html
+  end
+end
